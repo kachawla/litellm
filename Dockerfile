@@ -64,7 +64,7 @@ RUN uv sync --frozen --no-install-project --no-install-workspace --no-default-gr
     --extra proxy-runtime \
     --extra extra_proxy \
     --extra semantic-router \
-    --python python3
+    --python 3.13
 
 # Copy full source tree
 COPY . .
@@ -84,7 +84,7 @@ RUN uv sync --frozen --no-default-groups --no-editable \
     --extra proxy-runtime \
     --extra extra_proxy \
     --extra semantic-router \
-    --python python3
+    --python 3.13
 
 RUN prisma generate --schema=./schema.prisma
 
@@ -121,6 +121,8 @@ COPY --from=builder /app/enterprise /app/enterprise
 # on the runtime sys.path).
 COPY --from=builder /root/.cache/prisma /root/.cache/prisma
 COPY --from=builder /root/.cache/prisma-python /root/.cache/prisma-python
+# The venv links to the Python 3.13 that uv installed in the builder.
+COPY --from=builder /root/.local/share/uv/python /root/.local/share/uv/python
 
 RUN find /app/.venv -type f -path "*/tornado/test/*" -delete && \
     find /app/.venv -type d -path "*/tornado/test" -delete

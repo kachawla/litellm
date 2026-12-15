@@ -328,3 +328,8 @@ pytest_add_cli_args = [
 [tool.coverage.run]
 source = ["litellm"]
 relative_files = true
+
+# prisma-python installs Node with nodeenv, which otherwise picks the newest
+# nodejs.org release (now an alpha whose version nodeenv can't parse).
+[tool.prisma]
+nodeenv_extra_args = ["--node=22.24.0"]
