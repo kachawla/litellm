@@ -1,0 +1,10 @@
+{
+  "experimentalFeaturesEnabled": {
+    "extensibility": true,
+    "ociEnabled": true
+  },
+  "extensions": {
+    "radius": "br:ghcr.io/radius-project/bicep-types-radius@sha256:fdeee25ff6b9b9feb41a96c338e520d482669069fa4c28669e2de3cf2c4da4f1",
+    "aws": "br:ghcr.io/radius-project/bicep-types-aws@sha256:7bbf0ed93e44612bd05c643e80e5ba3d997e1cb03f8c56ee34fea3ca450d6b44"
+  }
+}
