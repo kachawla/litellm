@@ -30,7 +30,7 @@ resource litellmImage 'Radius.Compute/containerImages@2025-08-01-preview' = {
     application: litellmApp.id
     codeReference: 'Dockerfile#L1'
     build: {
-      source: 'git::https://github.com/kachawla/litellm.git?ref=fff524bb2e0f643705e3a5c19185a965f4fd3ef1'
+      source: 'git::https://github.com/kachawla/litellm.git?ref=910a2a6840d904cfecb4e35573237463cb5ca05d'
       platforms: [
         'linux/amd64'
       ]
