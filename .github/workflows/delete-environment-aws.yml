@@ -115,7 +115,7 @@ jobs:
       # anything.
       - name: Check AWS delete inputs
         timeout-minutes: 1
-        uses: radius-project/ai-extensions/.github/extension/actions/validate-aws-inputs@3ecabcea38cf3823390391a9fac2cba0a198ebb8
+        uses: radius-project/ai-extensions/.github/extension/actions/validate-aws-inputs@13c1549120156663cbc25e7a2e7fe6a12fc1261a
         with:
           role-arn: ${{ vars.AWS_ROLE_ARN }}
           account-id: ${{ vars.AWS_ACCOUNT_ID }}
@@ -131,13 +131,13 @@ jobs:
 
       - name: Check the deploy role's AWS account
         timeout-minutes: 2
-        uses: radius-project/ai-extensions/.github/extension/actions/aws-account-check@3ecabcea38cf3823390391a9fac2cba0a198ebb8
+        uses: radius-project/ai-extensions/.github/extension/actions/aws-account-check@13c1549120156663cbc25e7a2e7fe6a12fc1261a
         with:
           account-id: ${{ vars.AWS_ACCOUNT_ID }}
 
       - name: Verify EKS Access
         timeout-minutes: 4
-        uses: radius-project/ai-extensions/.github/extension/actions/eks-preflight@3ecabcea38cf3823390391a9fac2cba0a198ebb8
+        uses: radius-project/ai-extensions/.github/extension/actions/eks-preflight@13c1549120156663cbc25e7a2e7fe6a12fc1261a
         with:
           region: ${{ vars.AWS_REGION }}
           cluster-name: ${{ vars.AWS_EKS_CLUSTER_NAME }}
@@ -162,7 +162,7 @@ jobs:
       # resources, so a token that can't push must fail here instead.
       - name: Verify GHCR package push permission
         timeout-minutes: 2
-        uses: radius-project/ai-extensions/.github/extension/actions/verify-ghcr-push@3ecabcea38cf3823390391a9fac2cba0a198ebb8
+        uses: radius-project/ai-extensions/.github/extension/actions/verify-ghcr-push@13c1549120156663cbc25e7a2e7fe6a12fc1261a
         with:
           state-registry: ${{ vars.RADIUS_STATE_REGISTRY }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -190,7 +190,7 @@ jobs:
 
       - name: Set up control plane
         id: setup-control-plane
-        uses: radius-project/ai-extensions/.github/extension/actions/setup-control-plane@3ecabcea38cf3823390391a9fac2cba0a198ebb8
+        uses: radius-project/ai-extensions/.github/extension/actions/setup-control-plane@13c1549120156663cbc25e7a2e7fe6a12fc1261a
         # AWS-only default: Radius edge at a pinned installer and catalog commit,
         # because no Radius release yet has the fix that keeps request secrets out
         # of AWS responses. Edge floats with Radius main. The extension fills this
@@ -285,7 +285,7 @@ jobs:
 
       - name: Restore Radius state
         id: restore-state
-        uses: radius-project/ai-extensions/.github/extension/actions/restore-state@3ecabcea38cf3823390391a9fac2cba0a198ebb8
+        uses: radius-project/ai-extensions/.github/extension/actions/restore-state@13c1549120156663cbc25e7a2e7fe6a12fc1261a
         with:
           namespace: ${{ vars.KUBERNETES_NAMESPACE || 'default' }}
 
@@ -377,7 +377,7 @@ jobs:
           echo "✅ No applications are deployed to environment '${RESOURCE_NAME}'; safe to delete."
 
       - name: Delete Radius resource
-        uses: radius-project/ai-extensions/.github/extension/actions/delete-resource@3ecabcea38cf3823390391a9fac2cba0a198ebb8
+        uses: radius-project/ai-extensions/.github/extension/actions/delete-resource@13c1549120156663cbc25e7a2e7fe6a12fc1261a
         with:
           resource-type: ${{ inputs.resource_type }}
           name: ${{ inputs.name }}
@@ -390,6 +390,6 @@ jobs:
         # A setup that failed part way may have left the k3d cluster behind; a
         # preflight failure left nothing to tear down.
         if: ${{ always() && (steps.setup-control-plane.outcome == 'success' || steps.setup-control-plane.outcome == 'failure') }}
-        uses: radius-project/ai-extensions/.github/extension/actions/teardown@3ecabcea38cf3823390391a9fac2cba0a198ebb8
+        uses: radius-project/ai-extensions/.github/extension/actions/teardown@13c1549120156663cbc25e7a2e7fe6a12fc1261a
         with:
           state-restored: ${{ steps.restore-state.outputs.state-restored }}
