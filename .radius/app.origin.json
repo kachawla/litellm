@@ -1,0 +1,9 @@
+{
+  "generatedAt": "2026-12-17T00:19:02.214Z",
+  "sourceCommit": "54dcc4ab8731baca7ef5b4bc6865b249d958b1ff",
+  "skillVersion": "0.8.0",
+  "radiusVersion": "edge",
+  "appBicepHash": "sha256:cb76067c526fdba9077bb402384b7024826f52e8618a4fe6fd99e8a8c1ecf0f7",
+  "stage": "complete",
+  "provider": "aws"
+}
