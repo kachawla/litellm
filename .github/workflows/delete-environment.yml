@@ -24,7 +24,7 @@ on:
       environment:
         description: 'GitHub Environment name'
         required: true
-        default: 'aws-litellm'
+        default: 'aws-docs'
       environment_name:
         description: 'Radius environment name to delete (defaults to the GitHub Environment name)'
         required: false
@@ -51,7 +51,7 @@ jobs:
   detect:
     name: Detect provider
     runs-on: ubuntu-24.04
-    environment: ${{ inputs.environment || 'aws-litellm' }}
+    environment: ${{ inputs.environment || 'aws-docs' }}
     outputs:
       provider: ${{ steps.detect.outputs.provider }}
     steps:
@@ -100,9 +100,9 @@ jobs:
     uses: ./.github/workflows/delete-environment-azure.yml
     with:
       expected_provider: ${{ inputs.expected_provider }}
-      environment: ${{ inputs.environment || 'aws-litellm' }}
+      environment: ${{ inputs.environment || 'aws-docs' }}
       resource_type: environment
-      name: ${{ inputs.environment_name || inputs.environment || 'aws-litellm' }}
+      name: ${{ inputs.environment_name || inputs.environment || 'aws-docs' }}
     secrets: inherit
 
   aws:
@@ -112,7 +112,7 @@ jobs:
     uses: ./.github/workflows/delete-environment-aws.yml
     with:
       expected_provider: ${{ inputs.expected_provider }}
-      environment: ${{ inputs.environment || 'aws-litellm' }}
+      environment: ${{ inputs.environment || 'aws-docs' }}
       resource_type: environment
-      name: ${{ inputs.environment_name || inputs.environment || 'aws-litellm' }}
+      name: ${{ inputs.environment_name || inputs.environment || 'aws-docs' }}
     secrets: inherit
